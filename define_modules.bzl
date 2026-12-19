@@ -7,15 +7,15 @@ def define_modules(target, variant):
 
     copts = []
     deps = select({
-        "//build/kernel/kleaf:socrepo_true": [
+        "//build/qcom_build_extensions:qtisocrepo_true": [
             "//soc-repo:all_headers",
             "//soc-repo:{}/drivers/pinctrl/qcom/pinctrl-msm".format(tv),
         ],
-        "//build/kernel/kleaf:socrepo_false": ["//msm-kernel:all_headers"],
+        "//build/qcom_build_extensions:qtisocrepo_false": ["//msm-kernel:all_headers"],
     })
     kernel_build = select({
-        "//build/kernel/kleaf:socrepo_true": "//soc-repo:{}_base_kernel".format(tv),
-        "//build/kernel/kleaf:socrepo_false": "//msm-kernel:{}".format(tv),
+        "//build/qcom_build_extensions:qtisocrepo_true": "//soc-repo:{}_base_kernel".format(tv),
+        "//build/qcom_build_extensions:qtisocrepo_false": "//msm-kernel:{}".format(tv),
     })
     if target == "sun":
         copts.append("-DNFC_SECURE_PERIPHERAL_ENABLED")
@@ -57,7 +57,7 @@ def define_modules(target, variant):
     pkg_files(
         name = tv + "_dist_files",
         srcs = [":{}_stm_nfc_i2c".format(tv)],
-        visibility = ["//visibility:private"],
+        visibility = ["//soc-repo:__pkg__"],
         strip_prefix = strip_prefix.files_only(),
     )
 
